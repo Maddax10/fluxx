@@ -7,7 +7,9 @@
     "join": "tsx src/cli.ts join",
     "web": "vite",
     "build": "vite build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/**/*.test.ts",
+    "serve": "tsx src/cli.ts serve"
   },
   "repository": {
     "type": "git",
