@@ -63,7 +63,15 @@ export type ClientMessage =
   | { t: 'hello'; name: string; version: number; isHost: boolean }
   | { t: 'clock-ping'; clientTimeMs: number }
   | { t: 'intent'; action: 'play' | 'pause' | 'toggle' | 'seek'; positionSec?: number }
-  | { t: 'report'; positionSec: number; paused: boolean; durationSec: number | null }
+  | {
+      t: 'report'
+      positionSec: number
+      paused: boolean
+      durationSec: number | null
+      /** Computed by the peer, which alone knows its own clock offset. */
+      driftMs: number | null
+      rttMs: number | null
+    }
   | { t: 'resync' }
   | { t: 'chat'; text: string }
 
