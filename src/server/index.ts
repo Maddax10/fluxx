@@ -30,7 +30,7 @@ export interface RunningServer {
 
 export function startServer(options: ServerOptions): Promise<RunningServer> {
   const mediaRoot = resolve(options.mediaRoot)
-  const sockets = new Map<WebSocket, string>()
+  const sockets = new Map<WebSocket, { id: string | null; name: string }>()
 
   const send = (socket: WebSocket, message: ServerMessage): void => {
     if (socket.readyState === socket.OPEN) socket.send(JSON.stringify(message))
@@ -61,14 +61,20 @@ export function startServer(options: ServerOptions): Promise<RunningServer> {
       if (!message) return
 
       if (message.t === 'hello') {
-        const peerId = room.join(message.name, message.isHost)
-        sockets.set(socket, peerId)
-        send(socket, { t: 'welcome', peerId, serverTimeMs: Date.now(), room: room.snapshot() })
+        // Panels watch and steer the room without ever appearing as a player.
+        const peerId = message.role === 'panel' ? null : room.join(message.name, message.isHost)
+        sockets.set(socket, { id: peerId, name: message.name })
+        send(socket, {
+          t: 'welcome',
+          peerId: peerId ?? 'panel',
+          serverTimeMs: Date.now(),
+          room: room.snapshot(),
+        })
         return
       }
 
-      const peerId = sockets.get(socket)
-      if (!peerId) return
+      const client = sockets.get(socket)
+      if (!client) return
 
       switch (message.t) {
         case 'clock-ping':
@@ -78,21 +84,21 @@ export function startServer(options: ServerOptions): Promise<RunningServer> {
           room.applyIntent(message.action, message.positionSec)
           break
         case 'report':
-          room.report(peerId, message)
+          if (client.id) room.report(client.id, message)
           break
         case 'resync':
           room.resync()
           break
         case 'chat':
-          room.chat(peerId, message.text)
+          room.chat(client.name, message.text)
           break
       }
     })
 
     socket.on('close', () => {
-      const peerId = sockets.get(socket)
+      const client = sockets.get(socket)
       sockets.delete(socket)
-      if (peerId) room.leave(peerId)
+      if (client?.id) room.leave(client.id)
     })
   })
 

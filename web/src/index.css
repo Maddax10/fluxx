@@ -1,0 +1,17 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-surface: oklch(0.19 0.012 265);
+  --color-surface-raised: oklch(0.24 0.014 265);
+  --color-edge: oklch(0.32 0.016 265);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-[var(--color-surface)] text-slate-200 antialiased;
+}

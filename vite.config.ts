@@ -10,6 +10,7 @@ export default defineConfig({
   build: { outDir: '../dist/web', emptyOutDir: true },
   server: {
     port: 5173,
+    fs: { allow: ['..'] },
     proxy: {
       '/api': CONTROL_API,
       '/ws': { target: CONTROL_API, ws: true },

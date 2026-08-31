@@ -114,7 +114,7 @@ export async function startPeer(options: PeerOptions): Promise<RunningPeer> {
 
     socket.on('open', () => {
       log(`Connecté à ${options.serverUrl}`)
-      send({ t: 'hello', name: options.name, version: PROTOCOL_VERSION, isHost: options.isHost })
+      send({ t: 'hello', name: options.name, version: PROTOCOL_VERSION, isHost: options.isHost, role: 'peer' })
     })
 
     socket.on('message', (raw) => {

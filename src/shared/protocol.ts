@@ -60,7 +60,7 @@ export interface ChatMessage {
 }
 
 export type ClientMessage =
-  | { t: 'hello'; name: string; version: number; isHost: boolean }
+  | { t: 'hello'; name: string; version: number; isHost: boolean; role: 'peer' | 'panel' }
   | { t: 'clock-ping'; clientTimeMs: number }
   | { t: 'intent'; action: 'play' | 'pause' | 'toggle' | 'seek'; positionSec?: number }
   | {

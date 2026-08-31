@@ -141,14 +141,10 @@ export class Room {
     this.events.onState(this.state)
   }
 
-  chat(peerId: string, text: string): void {
+  chat(from: string, text: string): void {
     const trimmed = text.trim().slice(0, 500)
     if (!trimmed) return
-    this.events.onChat({
-      from: this.peers.get(peerId)?.name ?? 'inconnu',
-      text: trimmed,
-      atServerTimeMs: Date.now(),
-    })
+    this.events.onChat({ from, text: trimmed, atServerTimeMs: Date.now() })
   }
 
   snapshot(): RoomSnapshot {
