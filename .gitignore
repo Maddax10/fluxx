@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.browser-pilot/
+*.log
+.env
+.env.local
+.DS_Store

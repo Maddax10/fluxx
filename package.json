@@ -1,0 +1,42 @@
+{
+  "name": "fluxx",
+  "version": "0.1.0",
+  "description": "Self-hosted watch party: stream a local video to a peer and share playback control",
+  "scripts": {
+    "host": "tsx src/cli.ts host",
+    "join": "tsx src/cli.ts join",
+    "web": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Maddax10/fluxx.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Maddax10/fluxx/issues"
+  },
+  "homepage": "https://github.com/Maddax10/fluxx#readme",
+  "private": "true",
+  "dependencies": {
+    "ws": "^8.21.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^26.4.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^6.1.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.13",
+    "typescript": "^7.0.2",
+    "vite": "^8.2.2"
+  }
+}
