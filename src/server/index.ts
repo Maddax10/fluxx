@@ -105,8 +105,9 @@ export function startServer(options: ServerOptions): Promise<RunningServer> {
   return new Promise((resolvePromise, reject) => {
     httpServer.once('error', reject)
     httpServer.listen(options.port, () => {
+      const address = httpServer.address()
       resolvePromise({
-        port: options.port,
+        port: typeof address === 'object' && address !== null ? address.port : options.port,
         room,
         close: () =>
           new Promise((done) => {

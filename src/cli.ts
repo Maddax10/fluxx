@@ -12,8 +12,9 @@ const DEFAULT_UPLOAD_MBPS = 15
 const USAGE = `
 fluxx  watch party auto hébergée
 
-  npm run host -- --root "D:\films" [--port 7777] [--upload 15] [--name Max]
-  npm run join -- --server http://100.64.0.1:7777 [--name Ami]
+  npm run host  -- --root "D:\films" [--port 7777] [--upload 15] [--name Max]
+  npm run join  -- --server http://100.64.0.1:7777 [--name Ami]
+  npm run serve -- --root "D:\films"    serveur seul, sans lecteur local
 `
 
 async function main(): Promise<void> {
@@ -31,7 +32,7 @@ async function main(): Promise<void> {
     allowPositionals: false,
   })
 
-  if (command === 'host') {
+  if (command === 'host' || command === 'serve') {
     const root = values.root ?? process.cwd()
     if (!existsSync(root)) throw new Error(`Dossier introuvable: ${root}`)
 
@@ -54,6 +55,8 @@ async function main(): Promise<void> {
     console.log(`  Panneau      : ${shareUrl}`)
     console.log(`  Upload déclaré: ${uploadBudgetMbps} Mbps`)
     console.log(`\n  Ton ami lance : npm run join -- --server ${shareUrl}\n`)
+
+    if (command === 'serve') return
 
     await startPeer({
       serverUrl: `http://127.0.0.1:${port}`,
